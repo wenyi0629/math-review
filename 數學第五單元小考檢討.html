@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>數學第五單元小考檢討</title>
+<meta name="claude:search" content="六年級數學「比與比值」小考的自我檢討網頁。學生逐題核對答案、看詳解，老師長按確認後做錯題練習。手機、平板適用。">
+<style>
+:root{--bg:#f3f7f4;--card:#fff;--ink:#1d2b26;--line:#c5d6cd;--green:#1d6b4f;--on:#fff;--red:#b92d27;--soft:#eef5f1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111c18;--card:#192822;--ink:#e8f1ec;--line:#355045;--green:#6fcca4;--on:#0d1c16;--red:#ff8a80;--soft:#21352d;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#111c18;--card:#192822;--ink:#e8f1ec;--line:#355045;--green:#6fcca4;--on:#0d1c16;--red:#ff8a80;--soft:#21352d;color-scheme:dark}
+*{box-sizing:border-box}
+#qrb svg{display:block;width:100%;height:100%}
+#qro{position:fixed;inset:0;z-index:20;background:#fff;color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;overflow-wrap:anywhere}
+#qro[hidden]{display:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 "PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif}
+main{max-width:720px;margin:auto;padding:16px}
+h1{font-size:1.4rem;margin:4px 0 12px;color:var(--green)}
+h2{font-size:1.2rem;margin:16px 0 8px}
+button{font:inherit;min-height:48px;padding:6px 16px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.4}
+.pri{background:var(--green);border-color:var(--green);color:var(--on);font-weight:700}
+.sel{background:var(--green);border-color:var(--green);color:var(--on)}
+.bad{background:var(--red);border-color:var(--red);color:var(--on)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}
+.row>.grow{flex:1 1 130px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.ans{color:var(--red);font-weight:700;margin:8px 0}
+.why{background:var(--soft);border-radius:10px;padding:10px 14px}
+.f{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 2px}
+.f b{border-bottom:2px solid;font-weight:inherit;padding:0 4px}.f i{font-style:normal}
+input{font:inherit;width:6.5em;max-width:100%;min-height:48px;text-align:center;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#hold{width:100%;min-height:80px;margin-top:20px;border-color:var(--red);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;background:linear-gradient(var(--soft),var(--soft)) left/0 100% no-repeat,var(--card)}
+#hold.on{background-size:100% 100%,auto;transition:background-size 2s linear}
+.big{font-size:1.8rem;text-align:center;color:var(--red);margin:24px 0}
+</style>
+</head>
+<body>
+<div style="display:flex;justify-content:flex-end;padding:8px 12px 0"><button id="qrb" aria-label="放大 QR code" style="width:72px;height:72px;padding:2px;background:#fff;color:#000" hidden></button></div>
+<div id="qro" role="dialog" hidden></div>
+<main id="app"></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(()=>{if(!window.qrcode)return;
+const b=document.getElementById('qrb'),o=document.getElementById('qro'),url=location.origin+location.pathname;
+let svg='QR',msg='放上 GitHub Pages 後，這裡會出現 QR code';
+if(/^https?:$/.test(location.protocol)&&!/claude|localhost/.test(location.hostname)){const q=qrcode(0,'M');q.addData(url);q.make();svg=q.createSvgTag({scalable:true});msg='用平板相機掃描進入<br><small>'+url+'</small>'}
+b.innerHTML=svg;b.hidden=false;
+o.innerHTML=(svg=='QR'?'':'<div style="width:min(92vw,75vh)">'+svg+'</div>')+'<p>'+msg+'</p><p>點一下關閉</p>';
+b.onclick=()=>o.hidden=false;o.onclick=()=>o.hidden=true})();
+</script>
+<script>
+const T=s=>s.replace(/\{(\d+)\/(\d+)\}/g,'<span class="f"><b>$1</b><i>$2</i></span>');
+const codes=[...'ㄅㄆㄇㄈㄉㄊㄋㄌㄍ'];
+const table='<br>ㄅ 1：0.8　ㄆ 52：39　ㄇ 7.2：6<br>ㄈ {1/3}：{1/4}　ㄉ {3/2}：1　ㄊ 14：11{2/3}<br>ㄋ 4.5：3　ㄌ 84：70　ㄍ 27：18';
+const C=(o,a)=>['c',o,a],M=(o,a)=>['m',o,a],N=(l,v,u)=>['n',l,v,u||''],R=(a,b,l)=>['r',l||'',a,b],F=(a,b,l)=>['f',l||'',a,b];
+const match=(n,v,a,w)=>['第2題('+n+')','選出與 '+v+' 比值相等的代號（可複選）'+table,[M(codes,a.map(x=>codes.indexOf(x)))],a.join('、'),w];
+const S5=[
+['一、選擇題',[
+['第1題','長 1{3/4} 公尺的鋼管重 5{1/4} 公斤，長 25 公尺的相同鋼管重幾公斤？',[C(['25公斤','50公斤','75公斤','100公斤'],2)],'③ 75公斤','相同的鋼管，「長度：重量」的比會相等。<br>長度：重量＝1{3/4}：5{1/4}＝{7/4}：{21/4}<br>＝（{7/4}×4）：（{21/4}×4）＝7：21＝1：3<br>用□表示25公尺的鋼管重幾公斤<br>1：3＝25：□<br>□＝3×25＝75<br>答：75公斤'],
+['第2題','半徑50公分的圓，圓周長和半徑的比值是多少？（圓周率＝3.14）',[C(['2','1.57','3.14','6.28'],3)],'④ 6.28','圓周長＝50×2×3.14＝314（公分）<br>圓周長：半徑＝314：50<br>比值＝314÷50＝6.28'],
+['第3題','一盒巧克力有12顆，售價360元。巧克力價錢對顆數的比值是多少？',[C(['{1/40}','{1/30}','40','30'],3)],'④ 30','價錢：顆數＝360：12<br>比值＝360÷12＝30'],
+['第4題','下面哪個比值的最簡單整數比和其他不同？',[C(['{2/3}','{8/12}','{6/8}','{10/15}'],2)],'③ {6/8}','{2/3}＝{8/12}＝{10/15}≠{6/8}'],
+['第5題','4：7＝8：14＝12：■＝●：28，■＋●＝？',[C(['21','36','37','40'],2)],'③ 37','4：7＝8：14＝12：21＝16：28<br>故 ■＝21，●＝16<br>■＋●＝37']]],
+['二、計算題',[
+['第1題','化成最簡單整數比：1{4/7}：6{3/5}',[R(5,21)],'5：21','原式＝（{11/7}×35）：（{33/5}×35）<br>＝55：231<br>＝（55÷11）：（231÷11）<br>＝5：21'],
+['第2題','化成最簡單整數比：0.75：2.1',[R(5,14)],'5：14','原式＝（0.75×100）：（2.1×100）<br>＝75：210<br>＝（75÷15）：（210÷15）<br>＝5：14'],
+['第3題','算出 80：72 的比值（用最簡分數，寫假分數）',[F(10,9)],'{10/9}','80÷72<br>＝{80/72}（上下同除以8）<br>＝{10/9}<br>答：{10/9}']]],
+['三、配合題',[
+['第1題','把和 96：112 相等的比都選出來',[M(['12：14','78：91','26：38','30：35'],[0,1,3])],'12：14、78：91、30：35','96：112 同除以16＝6：7。<br>12：14 同除以2＝6：7 ✓<br>78：91 同除以13＝6：7 ✓<br>26：38＝13：19 ✗<br>30：35 同除以5＝6：7 ✓'],
+match(1,'{3/2}',['ㄉ','ㄋ','ㄍ'],'比值＝前項÷後項，要找等於1.5的。<br>ㄉ {3/2}÷1＝1.5<br>ㄋ 4.5÷3＝1.5<br>ㄍ 27÷18＝1.5'),
+match(2,'{5/4}',['ㄅ'],'{5/4}＝1.25。<br>ㄅ 1÷0.8＝1.25'),
+match(3,'{4/3}',['ㄆ','ㄈ'],'ㄆ 52：39 同除以13＝4：3<br>ㄈ {1/3}÷{1/4}＝{4/3}'),
+match(4,'{6/5}',['ㄇ','ㄊ','ㄌ'],'{6/5}＝1.2。<br>ㄇ 7.2÷6＝1.2<br>ㄊ 14÷{35/3}＝{6/5}<br>ㄌ 84÷70＝1.2')]],
+['四、填填看',[
+['第1題','寫出兩個和 {1/7}：{2/10} 相等的整數比',[['p']],'例如 5：7 和 10：14（只要約分後是 5：7 都對）','兩邊同乘35：{1/7}×35＝5，{2/10}×35＝7，得到 5：7。<br>再把兩邊同乘2，就是 10：14。'],
+['第2題','60公分的緞帶剪成長度比 3：2 的大、小兩條。',[N('大緞帶',36,'公分'),N('小緞帶',24,'公分')],'大 36公分，小 24公分','3＋2＝5<br>大緞帶：60×{3/5}＝36<br>小緞帶：60×{2/5}＝24<br>答：36公分，24公分'],
+['第3題','25：4 的比值是多少？（用小數）',[N('比值',6.25)],'6.25','25÷4＝6.25'],
+['第4題','兩個同高的平行四邊形，底的比是 8：5，面積和是195平方公分，兩個面積相差多少？',[N('相差',45,'平方公分')],'45平方公分','高一樣，面積比就等於底的比 8：5。<br>全部 8＋5＝13份，1份是 195÷13＝15。<br>相差 8－5＝3份，15×3＝45。']]],
+['五、應用題',[
+['第1題','630元分給平平和安安，平平和安安的錢數比是 5：4。兩人各得全部的幾分之幾？是多少元？',[F(5,9,'平平得全部的'),N('平平',350,'元'),F(4,9,'安安得全部的'),N('安安',280,'元')],'平平 {5/9}、350元；安安 {4/9}、280元','(1) 4＋5＝9，630×{5/9}＝350<br>答：{5/9}，350元<br>(2) 630×{4/9}＝280<br>答：{4/9}，280元'],
+['第2題','長方形廚房周長850公分，長和寬的比是 12：5，面積是幾平方公分？',[N('面積',37500,'平方公分')],'37500平方公分','850÷2＝425（長＋寬）<br>12＋5＝17<br>425×{12/17}＝300，425×{5/17}＝125<br>300×125＝37500<br>答：37500平方公分'],
+['第3題','420毫升的柳橙汁中，原汁和水的比是 4：3。加入100毫升的水後，原汁和水的比是多少？',[[...R(6,7,'原汁：水'),[240,280]]],'6：7（寫 240：280 也算對）','4＋3＝7<br>420×{4/7}＝240<br>420×{3/7}＝180<br>180＋100＝280<br>240：280＝6：7<br>答：6：7'],
+['第4題','永哲出55元、小聰出80元，合買243顆彈珠。按金額分配，永哲可分幾顆？',[N('永哲',99,'顆')],'99顆','55：80＝11：16<br>11＋16＝27<br>243×{11/27}＝99<br>答：99顆'],
+['第5題','酸梅汁中，酸梅原汁對水的比值是0.4。<br>(1) 5公升原汁要幾公升水？<br>(2) 10公升水要幾公升原汁？',[N('(1) 水',12.5,'公升'),N('(2) 原汁',4,'公升')],'(1) 12.5公升　(2) 4公升','(1) 用□表示水要幾公升<br>0.4＝{2/5}＝2：5＝5：□<br>5÷2＝{5/2}<br>□＝5×{5/2}＝12.5<br>答：12.5公升<br>(2) 用□表示酸梅原汁需要幾公升<br>2：5＝□：10<br>□＝4<br>答：4公升'],
+['第6題','同一時刻，物體高對影子長的比值是 {3/2}。身高162公分的佳樺，影子長幾公分？',[N('影子長',108,'公分')],'108公分','用□表示佳樺的影子長幾公分<br>3：2＝162：□<br>162÷3＝54<br>□＝54×2＝108<br>答：108公分']]]];
+const Q={};S5.forEach((s,i)=>s[1].forEach((q,j)=>Q[i+'-'+j]={s:s[0],n:q[0],q:q[1],p:q[2],a:q[3],w:q[4]}));
+const ids=Object.keys(Q),KEY='math115-5',fresh=()=>({stage:'review',sec:0,m:{},open:{},pend:[],ans:{},done:false});
+let S=fresh();try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const app=document.getElementById('app');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const btn=(t,a,c='',x='')=>`<button class="${c}" data-a="${a}" ${x}>${t}</button>`;
+const why=q=>`<div class="why">${T(q.w)}</div>`;
+const answer=q=>`<div class="ans">正確答案：${T(q.a)}</div>`;
+const wrong=()=>ids.filter(i=>S.m[i]===false);
+
+function review(){
+const i=S.sec,list=S5[i][1].map((_,j)=>i+'-'+j),left=ids.filter(k=>!(k in S.m)).length;
+return `<h1>考卷檢討：比和比值</h1><div class="row">${S5.map((s,k)=>btn(s[0][0]+(s[1].every((_,j)=>k+'-'+j in S.m)?' ✓':''),'sec:'+k,'grow'.repeat(0)+(k==i?'sel':''))).join('')}</div>
+<h2>${S5[i][0]}</h2>${btn('這一大題我全對','all','pri','style="width:100%"')}`+
+list.map(k=>{const q=Q[k],m=S.m[k];return `<section class="q"><b>${q.n}</b><div>${T(q.q)}</div>
+${q.p[0][0]=='c'?`<div>${q.p[0][1].map((o,n)=>'①②③④'[n]+' '+T(o)).join('　')}</div>`:''}
+<div class="row">${btn('我寫對了','ok:'+k,'grow'+(m===true?' sel':''))}${btn('我寫錯了','no:'+k,'grow'+(m===false?' bad':''))}</div>
+${m===undefined?'':answer(q)+(S.open[k]?why(q):btn('看詳解','open:'+k))}</section>`}).join('')+
+`<div class="row">${i?btn('上一大題','sec:'+(i-1),'grow'):''}${i<4?btn('下一大題','sec:'+(i+1),'grow pri'):''}</div>
+<div class="row">${btn(left?`還有 ${left} 題沒核對`:'檢討好了','finish','grow pri',left?'disabled':'')}</div>`;
+}
+function teacher(){
+return `<div class="big">請拿給老師批改</div><p>紅色是寫錯的題目。老師可以點題號更改對錯。</p>`+
+S5.map((s,i)=>`<h2>${s[0]}</h2><div class="row">${s[1].map((q,j)=>btn(q[0],'flip:'+i+'-'+j,S.m[i+'-'+j]?'':'bad')).join('')}</div>`).join('')+
+`<button id="hold">老師請按住 2 秒，開始錯題練習</button><div class="row">${btn('回去檢討','back')}</div>`;
+}
+function fields(k){
+const v=S.ans[k]||[];
+return Q[k].p.map((p,n)=>{const a=v[n]||[],t=p[0];
+const inp=(x,l)=>`<input inputmode="decimal" data-k="${k}" data-n="${n}" data-x="${x}" value="${String(a[x]??'').replace(/[<>"&]/g,'')}" aria-label="${l}" ${S.done?'disabled':''}>`;
+if(t=='c'||t=='m')return `<div class="row">${p[1].map((o,x)=>btn((t=='c'?'①②③④'[x]+' ':'')+T(o),`pick:${k}:${n}:${x}`,a.includes(x)?'sel':'',S.done?'disabled':'')).join('')}</div>`;
+if(t=='n')return `<div class="row">${p[1]} ${inp(0,p[1])} ${p[3]}</div>`;
+if(t=='r')return `<div class="row">${p[1]} ${inp(0,'前項')}：${inp(1,'後項')}</div>`;
+if(t=='f')return `<div class="row">${p[1]} <span class="f"><b>${inp(0,'分子')}</b><i>${inp(1,'分母')}</i></span></div>`;
+return `<div class="row">${inp(0,'前項1')}：${inp(1,'後項1')}</div><div class="row">${inp(2,'前項2')}：${inp(3,'後項2')}</div>`}).join('');
+}
+const filled=k=>Q[k].p.every((p,n)=>{const a=(S.ans[k]||[])[n]||[],len={c:1,m:1,n:1,r:2,f:2,p:4}[p[0]];return [...Array(len).keys()].every(x=>String(a[x]??'').trim()!=='')});
+const right=k=>Q[k].p.every((p,n)=>{const a=S.ans[k][n],t=p[0],v=a.map(Number);
+if(t=='c')return a[0]===p[2];
+if(t=='m')return a.length==p[2].length&&p[2].every(x=>a.includes(x));
+if(t=='n')return v[0]===p[2];
+if(t=='p')return v.every(x=>Number.isInteger(x)&&x>0)&&v[0]*7==v[1]*5&&v[2]*7==v[3]*5&&v[0]!=v[2];
+return v[0]===p[2]&&v[1]===p[3]||!!p[4]&&v[0]===p[4][0]&&v[1]===p[4][1]});
+function quiz(){
+const bad=S.done?S.pend.filter(k=>!right(k)):[];
+return `<h1>錯題練習（${S.pend.length} 題）</h1>`+(S.done?`<h2>答對 ${S.pend.length-bad.length} 題，答錯 ${bad.length} 題</h2>`:'<p>自己再算一次，寫完按「交卷」。</p>')+
+S.pend.map(k=>{const q=Q[k];return `<section class="q"><b>${q.s.slice(2)} ${q.n}</b><div>${T(q.q)}</div>${fields(k)}${S.done?(right(k)?'<b style="color:var(--green)">○ 答對了！</b>':'<b class="ans">✗ 再想想</b>')+answer(q)+why(q):''}</section>`}).join('')+
+`<p id="msg" class="ans" role="alert"></p><div class="row">${!S.done?btn('交卷','submit','grow pri'):bad.length?btn('錯的再做一次','retry','grow pri'):btn('完成','end','grow pri')}</div>`;
+}
+let armed=false;
+function render(top){
+const y=scrollY;
+app.innerHTML=S.stage=='review'?review():S.stage=='teacher'?teacher():S.stage=='quiz'?quiz():`<div class="big">全部訂正完成，你很棒！</div><div class="row">${btn(armed?'再按一次確定清除':'換下一位（清除紀錄）','reset','grow')}</div>`;
+scrollTo(0,top?0:y);save();
+const h=document.getElementById('hold');
+if(h){let t;const stop=()=>{clearTimeout(t);h.classList.remove('on')};
+const start=()=>{stop();h.classList.add('on');t=setTimeout(()=>{S.pend=wrong();S.ans={};S.done=false;S.stage=S.pend.length?'quiz':'end';render(1)},2000)};
+h.onpointerdown=start;h.onpointerup=h.onpointerleave=h.onpointercancel=h.onblur=stop;
+h.onkeydown=e=>{if((e.key==' '||e.key=='Enter')&&!e.repeat){e.preventDefault();start()}};h.onkeyup=stop;
+h.oncontextmenu=e=>e.preventDefault()}
+}
+app.addEventListener('input',e=>{const d=e.target.dataset;const a=S.ans[d.k]||(S.ans[d.k]=[]);(a[d.n]||(a[d.n]=[]))[d.x]=e.target.value;save()});
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;
+const [a,k,n,x]=b.dataset.a.split(':');let top=0;
+if(a=='sec'){S.sec=+k;top=1}
+if(a=='ok'){S.m[k]=true;S.open[k]=false}
+if(a=='no'){S.m[k]=false;S.open[k]=true}
+if(a=='open')S.open[k]=true;
+if(a=='all')S5[S.sec][1].forEach((_,j)=>{S.m[S.sec+'-'+j]=true;S.open[S.sec+'-'+j]=false});
+if(a=='finish'){S.stage='teacher';top=1}
+if(a=='back'){S.stage='review';top=1}
+if(a=='flip')S.m[k]=!S.m[k];
+if(a=='pick'){const v=S.ans[k]||(S.ans[k]=[]),p=Q[k].p[n][0],c=v[n]||[];v[n]=p=='c'?[+x]:c.includes(+x)?c.filter(i=>i!=+x):[...c,+x]}
+if(a=='submit'){const miss=S.pend.filter(i=>!filled(i)).length;if(miss){document.getElementById('msg').textContent=`還有 ${miss} 題沒寫完喔！`;return}S.done=true;top=1}
+if(a=='retry'){S.pend=S.pend.filter(i=>!right(i));S.ans={};S.done=false;top=1}
+if(a=='end'){S.stage='end';top=1}
+if(a=='reset'){if(armed){S=fresh();top=1}armed=!armed}
+render(top)});
+render(1);
+</script>
+</body>
+</html>
